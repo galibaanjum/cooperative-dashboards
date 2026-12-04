@@ -9,7 +9,8 @@ anything directly on the page. Every edit is recorded and can be undone.
 There are two ways to look at it:
 
 - **The app** (Docker or Python), with sign-in, editing, the change log and account management.
-- **The public site** on GitHub Pages: a read-only copy rebuilt automatically whenever the directory data changes.
+- **The public site** on GitHub Pages, https://galibaanjum.github.io/cooperative-dashboards/: a read-only copy rebuilt
+  automatically whenever the directory data changes.
 
 ## Running it
 
@@ -231,8 +232,8 @@ Setting up the server once:
    `SUPERADMIN_EMAILS` and the SMTP settings. Without SMTP nobody can sign in, since links only reach the log.
    The container runs as user 10001, so let it write its folders: `mkdir -p backups runs && sudo chown 10001
    data backups runs`.
-2. The repository is private, so its image is too. Create a GitHub token with only `read:packages` and run
-   `docker login ghcr.io -u <github user>` on the server, pasting the token as the password.
+2. If the image's package is private (GitHub makes new packages private), create a GitHub token with only
+   `read:packages` and run `docker login ghcr.io -u <github user>` on the server, pasting the token as the password.
 3. `docker compose pull && docker compose up -d`.
 4. Put a reverse proxy with HTTPS in front of port 8000 (Caddy does certificates on its own; nginx with certbot also
    works, with `client_max_body_size 25m;` so verification files fit). The port is bound to 127.0.0.1, so the app is
