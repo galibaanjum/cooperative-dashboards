@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- The dashboard page. app.js fills it in from the JSON API (or from saved JSON files on the public site). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooperative Nursery Dashboard</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Welcome to The Cooperative Nursery Dashboard</h1>
+    <p class="lede">USDA cooperative small-grain nurseries: who runs them, how to reach them, and where their trials are in the
+      <a href="https://triticeaetoolbox.org" target="_blank" rel="noopener">Triticeae Toolbox (T3)</a>.</p>
+    <p class="updated" id="updated"></p>
+  </div>
+  <div id="account" class="account"></div>
+</header>
+<nav class="tabs" id="nav" aria-label="Sections" hidden>
+  <a href="./" id="nav-directory">Directory</a>
+  <a href="changes" id="nav-changes" hidden>Changes <span id="attention" class="badge" hidden></span></a>
+  <a href="review" id="nav-review" hidden>Research review</a>
+  <a href="admin" id="nav-admin" hidden>Accounts</a>
+  <label class="editmode" id="editmode" hidden><input type="checkbox" id="editing"> Edit mode</label>
+</nav>
+
+<main id="directory" hidden>
+  <section class="stats" id="stats" aria-label="Summary"></section>
+  <div class="toolbar" role="search">
+    <div class="seg" role="tablist" aria-label="View">
+      <button role="tab" id="tab-nurseries" aria-selected="true" data-view="nurseries">Nurseries</button>
+      <button role="tab" id="tab-people" aria-selected="false" data-view="people">People</button>
+    </div>
+    <label class="search"><span class="sr">Search</span>
+      <input id="q" type="search" placeholder="Search nurseries, acronyms, people, institutions, emails" autocomplete="off">
+    </label>
+    <div class="filters" id="filters"></div>
+    <div class="tool-end">
+      <span id="count" class="count" aria-live="polite"></span>
+      <button id="cols" class="ghost" aria-expanded="false" aria-controls="colmenu">Columns</button>
+      <button id="reset" class="ghost">Reset</button>
+    </div>
+    <div id="colmenu" class="colmenu" hidden></div>
+  </div>
+  <div class="tablewrap"><table id="grid"><thead></thead><tbody></tbody></table></div>
+  <p id="empty" class="empty" hidden>No records match these filters.</p>
+</main>
+
+<main id="changes" hidden>
+  <section id="suggest-queue"></section>
+  <section id="access-queue"></section>
+  <section id="change-queue"></section>
+  <h2 class="h2">All changes</h2>
+  <div class="toolbar">
+    <label class="flt">Status <select id="cstatus"><option value="">All</option><option value="pending">Waiting for approval</option>
+      <option value="applied">Applied</option><option value="rejected">Rejected</option><option value="reverted">Undone</option></select></label>
+    <label class="flt">From <select id="cactor"><option value="">Everyone</option><option value="admin">Admins</option>
+      <option value="member">Nursery teams</option><option value="system">Automatic checks</option></select></label>
+    <div class="tool-end"><span id="ccount" class="count" aria-live="polite"></span></div>
+  </div>
+  <p id="cnote" class="note"></p>
+  <div class="tablewrap"><table id="cgrid" class="plain-table"><thead><tr>
+    <th>When</th><th>Who</th><th>Nursery</th><th>What</th><th>Before</th><th>After</th><th>Status</th><th>Note</th><th></th>
+  </tr></thead><tbody></tbody></table></div>
+</main>
+
+<main id="review" hidden>
+  <div class="toolbar">
+    <label class="search"><span class="sr">Search review items</span>
+      <input id="rq" type="search" placeholder="Search records, fields, sources">
+    </label>
+    <label class="flt">Category <select id="rcat"></select></label>
+    <div class="tool-end">
+      <span id="rcount" class="count" aria-live="polite"></span>
+      <a class="btn ghost" href="api/review.csv">Export CSV</a>
+    </div>
+  </div>
+  <p id="rnote" class="note"></p>
+  <div class="tablewrap"><table id="rgrid" class="plain-table"><thead><tr>
+    <th>Category</th><th>Record</th><th>Field</th><th>Original</th><th>Researched</th><th>Source</th>
+    <th>Source date</th><th>Checked</th><th>Assessment</th><th>Period</th><th>Limitation</th><th>Next action</th><th>Decision</th>
+  </tr></thead><tbody></tbody></table></div>
+</main>
+
+<main id="admin" hidden>
+  <h2 class="h2">Accounts</h2>
+  <p class="note" id="anote"></p>
+  <form id="add-user" class="row-form">
+    <input name="email" type="email" placeholder="Email" required aria-label="Email">
+    <input name="name" placeholder="Name" aria-label="Name">
+    <select name="role" aria-label="Account type"></select>
+    <select name="nursery" aria-label="Nursery"><option value="">No nursery</option></select>
+    <select name="team_role" aria-label="Team role"></select>
+    <button class="primary">Add account</button>
+  </form>
+  <p id="aflash" class="flash" role="status" aria-live="polite" hidden></p>
+  <div class="tablewrap"><table id="ugrid" class="plain-table"><thead><tr>
+    <th>Email</th><th>Name</th><th>Account</th><th>Nurseries</th><th>Last sign-in</th><th>Status</th>
+  </tr></thead><tbody></tbody></table></div>
+</main>
+
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-head">
+    <h2 id="panel-title"></h2>
+    <button id="close" class="ghost" aria-label="Close details">Close</button>
+  </div>
+  <p id="flash" class="flash" role="status" aria-live="polite" hidden></p>
+  <div id="panel-body"></div>
+</dialog>
+<script src="static/app.js"></script>
+</body>
+</html>

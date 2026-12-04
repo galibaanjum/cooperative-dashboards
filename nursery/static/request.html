@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Team access request form for nursery coordinators, co-coordinators, cooperators, breeders and data contacts. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request team access · Cooperative Nursery Dashboard</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body class="auth">
+<main class="auth-card wide">
+  <a class="back" href="./">&larr; Back to the dashboard</a>
+  <h1>Request team access</h1>
+  <p class="muted">Fill this out if you work on one of the nurseries and want to keep its entry up to date. We'll email you a
+    link to confirm your address. If that address is already on record for the nursery, your access is ready as soon as you
+    confirm. Otherwise a T3 admin, or the nursery's coordinator for team members, reviews the request and you'll hear back by email.</p>
+  <form id="request">
+    <label for="name">Full name</label>
+    <input id="name" name="name" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="institution">Institution</label>
+    <input id="institution" name="institution" autocomplete="organization">
+    <label for="nursery_id">Nursery</label>
+    <select id="nursery_id" name="nursery_id" required><option value="">Choose a nursery</option></select>
+    <label for="team_role">Your role on the nursery</label>
+    <select id="team_role" name="team_role" required></select>
+    <p id="role-help" class="muted small"></p>
+    <label for="message">Anything we should know (optional)</label>
+    <textarea id="message" name="message" rows="3" maxlength="2000"></textarea>
+    <fieldset class="upload">
+      <legend>Upload verification files</legend>
+      <p class="muted small">A photo or scan of your institutional ID or USDA card helps us confirm who you are. PDF, JPEG or
+        PNG, up to 3 files of 5 MB each. Only the people who review your request can open them, and they're deleted once
+        it's decided.</p>
+      <input id="files" type="file" accept="application/pdf,image/jpeg,image/png" multiple aria-describedby="file-list">
+      <ul id="file-list" class="plain small"></ul>
+    </fieldset>
+    <button type="submit" class="primary">Send request</button>
+  </form>
+  <p id="msg" class="note" role="status" aria-live="polite"></p>
+</main>
+<script src="static/request.js"></script>
+</body>
+</html>
