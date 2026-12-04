@@ -1,0 +1,13 @@
+# Files kept out of the Docker build context.
+.git
+.github
+.venv
+.pytest_cache
+__pycache__
+*.sqlite
+*.sqlite-journal
+.env
+_site
+runs
+tests
+backups

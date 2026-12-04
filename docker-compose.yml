@@ -1,0 +1,36 @@
+# Runs the dashboard at http://localhost:8000.
+#   docker compose up -d --build   start, rebuilding after code changes (first run loads data/directory.json)
+#   docker compose logs -f app     follow the output; sign-in links are printed here until SMTP is configured
+# The database is kept in the nursery-data volume. ./data is mounted so `export` writes back to this checkout, and
+# ./backups and ./runs receive backups and the scheduled checks' reports.
+services:
+  app:
+    image: ghcr.io/galibaanjum/cooperative-dashboards:latest   # what a server pulls; published by .github/workflows/image.yml
+    build: .                                                    # what `up --build` builds locally
+    ports:
+      # Only this machine can connect: here, your own browser; on a server, the HTTPS proxy in front of it.
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Trust X-Forwarded-For so rate limits apply per visitor behind the proxy. Safe only because of the
+      # 127.0.0.1 binding above: nothing else can reach the port to fake that header.
+      FORWARDED_ALLOW_IPS: "*"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - nursery-data:/var/lib/nursery
+      - ./data:/srv/data
+      - ./backups:/srv/backups
+      - ./runs:/srv/runs
+    # The app needs to write only to the volumes above; everything else is read-only and it gets no extra privileges.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  nursery-data:

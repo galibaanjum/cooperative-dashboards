@@ -1,0 +1,45 @@
+# Publishes the read-only public site to GitHub Pages whenever the directory data or the app changes on main.
+# It runs only once the repository variable PUBLIC_SITE is set to 1 (Settings > Secrets and variables > Actions), and
+# Pages must be set to "GitHub Actions" under Settings > Pages. The site shows contact details to anyone.
+name: Public site
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "nursery/**", "requirements.txt", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: vars.PUBLIC_SITE == '1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m nursery site --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
