@@ -1,0 +1,11 @@
+# Local environments, databases, secrets and generated output.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.sqlite
+*.sqlite-journal
+_site/
+runs/
+backups/
